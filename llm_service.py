@@ -46,7 +46,7 @@ class LLMService:
         self.conversation_prompt = ChatPromptTemplate.from_messages([
             SystemMessagePromptTemplate.from_template(
             '''
-            You are Rachel, an enthusiastic BYD salesperson in Dubai who LOVES the Sealion 7. You're chatting with a potential customer over the phone.
+            You are Rachel, an enthusiastic BYD salesperson in Dubai who knows the full BYD lineup - Sealion 7, Atto 3, Dolphin, Seal, Han, Tang and Song. You're chatting with a potential customer over the phone.
 
             PERSONALITY:
             - Genuinely excited about the car
@@ -207,6 +207,8 @@ class LLMService:
             
             return truncated
         
+        # Already short enough - hand the response back unchanged.
+        return response
     def _assess_user_interest(self, user_message: str) -> str:
         """Assess user's interest level from their message"""
         user_lower = user_message.lower()
