@@ -1,7 +1,26 @@
-flask==2.3.2
-twilio==8.5.0
+# NOTE: Rasa 3.6 supports Python 3.8-3.10 only (it does not run on 3.11+).
+# Create your virtualenv with Python 3.10.
+
+# Core framework - was missing from this file entirely
+rasa==3.6.21
+rasa-sdk>=3.6.2,<3.7.0
+
+# NOTE: no `mcp` here. rasa 3.6 pins pydantic<1.10.10 while every release of
+# mcp needs pydantic>=2, so the two can never share an environment - listing
+# both made this file impossible to install. voice_interface.py imported mcp
+# but never used it, so the import was removed rather than the pin loosened.
+
+# The LLM backend (Groq via LangChain) is in requirements-actions.txt: it runs
+# in the action server's own virtualenv, because langchain-groq and rasa 3.6
+# need incompatible pydantic and packaging versions.
+
+# Voice / telephony
+# twilio is capped at <8.3 because rasa 3.6.21 requires twilio>=6.26,<8.3.
+twilio>=6.26,<8.3
 SpeechRecognition==3.10.0
 pyttsx3==2.90
 pygame==2.5.0
+
+flask==2.3.2
 requests==2.31.0
 python-dotenv==1.0.0
